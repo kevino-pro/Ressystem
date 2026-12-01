@@ -435,6 +435,87 @@ fieldset.stap { min-width: 0; position: relative; }  /* min-width: anders rekt d
 .toast button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 9px; border: 1px solid currentColor; background: none; color: inherit;
                 font: inherit; font-weight: 600; cursor: pointer; }
 
+/* Kassa, tablet en laptop (breder dan 700 px): grotere letters en knoppen, zodat ook wie minder goed ziet de lijst
+   makkelijk leest en raakt. Elke kolom heeft een vaste breedte, zodat de koprij en alle rijen precies onder elkaar
+   staan; alleen de naam rekt mee. De labels staan onder de naam, naast de tafel, in plaats van op een eigen regel. */
+@media (min-width: 701px) {
+    .wrap.breed { max-width: 1400px; }
+
+    /* Dag en knoppen: groter en makkelijker te raken. */
+    .dagnav .pil, .dagnav input[type=date], .dagnav input[type=search] { min-height: 44px; height: 44px; font-size: 15px; padding: 0 16px; }
+    .dagnav input[type=search] { width: 210px; }
+
+    /* Tellers: allemaal op één rij en minder hoog, zodat de lijst hoger op het scherm begint. */
+    .tellers { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .teller { padding: 10px 14px; }
+    .teller small { font-size: 14px; }
+    .teller b { font-size: 24px; margin-top: 2px; }
+
+    /* Vaste kolommen: tijd, naam, personen, tafel, telefoon, knoppen. */
+    .lijst { --kolommen: 4.5rem minmax(0, 1fr) 5.5rem 21rem 9.5rem 19.5rem; padding: 4px 20px 10px; }
+    .kolomkoppen { font-size: 13px; padding: 12px 0 10px; }
+    .tijdkop b { font-size: 20px; }
+    .tijdkop span { font-size: 15px; }
+    .res:not(.zoek) { align-items: center; row-gap: 4px; padding: 12px 0; border-bottom-color: rgba(255, 255, 255, .14); }
+    .res:not(.zoek) > .kol-tafel, .res:not(.zoek) > .kol-telefoon, .res:not(.zoek) > .acties,
+    .res:not(.zoek) > .kol-personen { grid-row: 1 / span 3; }
+    .res:not(.zoek) > .kol-naam > .notities { grid-column: 2; grid-row: 2; margin-top: 2px; }
+    .res:not(.zoek) > .kol-naam > small { grid-row: 3; }
+
+    /* Letters: tijd, naam, personen en telefoon groot en licht op donker. */
+    .lijst .rijtijd, .lijst .kol-tijd { font-size: 19px; }
+    .res:not(.zoek) > .kol-naam > b { font-size: 19px; font-weight: 700; overflow-wrap: anywhere; }
+    .res:not(.zoek) > .kol-personen { font-size: 20px; }
+    .res:not(.zoek) > .kol-telefoon .tel { font-size: 17px; color: var(--tekst); }
+    .wie small { font-size: 14px; }
+    .notitie { font-size: 14px; padding: 3px 10px; }
+    .notitie.allergie { font-weight: 600; }
+    /* Wie de reservering invoerde: gewone grijze tekst in plaats van een label, zodat de echte labels
+       (allergie, kinderstoel, opmerking) opvallen. */
+    .notitie.bron { background: none; border: 0; padding: 3px 0; color: var(--zacht); }
+
+    /* Tafel: het voorstel, Accepteren en Wijzigen naast elkaar; een open Wijzigen krijgt een eigen regel. */
+    .res:not(.zoek) > .kol-tafel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .tafel { font-size: 16px; }
+    .tafel.voorstel, .tafel.leeg { padding: 9px 10px; border-radius: 10px; }
+    .tafel.voorstel { min-width: 7rem; }
+    form.accepteren button { min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 700; border-radius: 10px;
+                             background: var(--groen); border-color: var(--groen); color: #0e1a0f; }
+    form.accepteren button:hover { background: #8fd193; }
+    details.wijzigen > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--lijn);
+                                 border-radius: 10px; font-size: 15px; color: var(--tekst); cursor: pointer; list-style: none; }
+    details.wijzigen > summary::-webkit-details-marker { display: none; }
+    details.wijzigen[open] { flex-basis: 100%; }
+    details.wijzigen[open] > summary { color: var(--accent); border-color: var(--accent); }
+    details.wijzigen form { display: grid; gap: 8px; margin-top: 8px; max-width: 320px; }
+    details.wijzigen form label { margin: 0; font-size: 14px; }
+    details.wijzigen form button { min-height: 44px; border-radius: 10px; border: 1px solid var(--lijn); background: var(--veld);
+                                   color: var(--tekst); font: inherit; font-size: 15px; cursor: pointer; }
+    details.wijzigen form button:not([name]) { background: var(--accent); border-color: var(--accent); color: var(--accent-tekst); font-weight: 700; }
+
+    /* Knoppen: groot genoeg voor een vinger. "Is er" valt het meest op; "Bel" en "Mail" staan niet op de rij,
+       want bij de kassa of op de laptop bel je niet met de app (tikken op het nummer kan nog wel). */
+    .res:not(.zoek) > .acties { gap: 8px; justify-content: flex-end; }
+    .acties > a, .acties summary, .acties .status button { min-height: 48px; display: inline-flex; align-items: center;
+                                                          padding: 0 16px; font-size: 16px; border-radius: 10px; color: var(--tekst); }
+    .acties .status { gap: 8px; }
+    .acties .status button[value="gearriveerd"] { font-weight: 700; border-width: 2px; background: rgba(123, 196, 127, .16); min-width: 84px; justify-content: center; }
+    .acties summary { min-width: 48px; justify-content: center; font-size: 20px; padding: 0 12px; }
+    .res:not(.zoek) > .acties .bel, .res:not(.zoek) > .acties .mail { display: none; }
+    .menu { top: 54px; }
+    .menu button { font-size: 16px; padding: 12px 12px; }
+
+    /* Wie er al is of niet kwam: minder fel, maar nog goed leesbaar. */
+    .res.aangekomen, .res.noshow { opacity: .7; }
+}
+/* Smallere tablet of laptop: de knoppen gaan naar een eigen regel onder tafel en telefoon, zodat de naam en
+   de tafel genoeg ruimte houden. */
+@media (min-width: 701px) and (max-width: 1180px) {
+    .lijst { --kolommen: 4.5rem minmax(0, 1fr) 5.5rem 21rem 9rem; padding: 4px 14px 10px; }
+    .res:not(.zoek) > .kol-tafel, .res:not(.zoek) > .kol-telefoon, .res:not(.zoek) > .kol-personen { grid-row: 1; }
+    .res:not(.zoek) > .acties { grid-column: 3 / -1; grid-row: 2 / span 2; align-self: start; }
+}
+
 /* Personeel op een telefoon, tijdens de service: minder kop en meer rijen in beeld, de tellers als strook die
    blijft staan, en "Is er" groot en rechts (onder de duim). Mailen kan op de tablet of de pc. */
 @media (max-width: 700px) {
@@ -501,3 +582,4 @@ fieldset.stap { min-width: 0; position: relative; }  /* min-width: anders rekt d
     .notitie { font-size: 13px; padding: 3px 10px; }
     .notitie.allergie { font-weight: 600; }
 }
+

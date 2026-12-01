@@ -74,7 +74,7 @@
                 {% if r.status == 'gearriveerd' %}<span class="notitie">{{ t("Is er") }}</span>{% elif r.status == 'no_show' %}<span class="notitie allergie">{{ t("Niet gekomen") }}</span>{% endif %}
                 {% if r.gewijzigd_op and r.status == 'verwacht' %}<span class="notitie gewijzigd">{{ t("Gewijzigd door de gast") }}</span>{% endif %}
                 {% if r.herinnering_verstuurd and r.status == 'verwacht' %}<span class="notitie">{{ t("Herinnering verstuurd") }}</span>{% endif %}
-                {% if r.bron != 'online' %}<span class="notitie">{{ {'telefoon': t('Telefonisch'), 'binnenloper': t('Binnenloper'), 'ai': t('Via AI')}.get(r.bron, r.bron) }}{% if r.ingevoerd_door %} · {{ r.ingevoerd_door }}{% endif %}</span>{% endif %}
+                {% if r.bron != 'online' %}<span class="notitie bron">{{ {'telefoon': t('Telefonisch'), 'binnenloper': t('Binnenloper'), 'ai': t('Via AI')}.get(r.bron, r.bron) }}{% if r.ingevoerd_door %} · {{ r.ingevoerd_door }}{% endif %}</span>{% endif %}
                 {% if r.kinderstoelen %}<span class="notitie">{{ t('{aantal} kinderstoel', aantal=r.kinderstoelen) if r.kinderstoelen == 1 else t('{aantal} kinderstoelen', aantal=r.kinderstoelen) }}</span>{% endif %}
                 {% if r.allergieen %}<span class="notitie tekst allergie">{{ t("Allergie:") }} {{ r.allergieen }}</span>{% endif %}
                 {% if r.opmerking %}<span class="notitie tekst">{{ r.opmerking }}</span>{% endif %}
