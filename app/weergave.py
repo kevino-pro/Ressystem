@@ -25,7 +25,21 @@ def voornaam(naam):
     return delen[0] if delen else ""
 
 
+def telefoon_groepjes(nummer):
+    """'0612345678' -> '06 12 34 56 78' en '0704062928' -> '070 406 2928': makkelijker te lezen en over te
+    nemen. Alleen voor het oog; de tel:-link houdt het nummer zoals het is opgeslagen. Een nummer met een
+    ander formaat (bijvoorbeeld uit het buitenland) blijft zoals het is."""
+    tekst = (nummer or "").strip()
+    cijfers = tekst.replace(" ", "").replace("-", "")
+    if len(cijfers) != 10 or not cijfers.isdigit() or not cijfers.startswith("0"):
+        return tekst
+    if cijfers.startswith("06"):
+        return " ".join([cijfers[:2]] + [cijfers[i:i + 2] for i in range(2, 10, 2)])
+    return f"{cijfers[:3]} {cijfers[3:6]} {cijfers[6:]}"
+
+
 def registreer(app):
     app.jinja_env.filters["nl_datum"] = nl_datum
     app.jinja_env.filters["eindtijd"] = eindtijd
     app.jinja_env.filters["voornaam"] = voornaam
+    app.jinja_env.filters["telefoon_groepjes"] = telefoon_groepjes

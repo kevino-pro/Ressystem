@@ -124,7 +124,7 @@
             {% endif %}
         </div>
         {% else %}<div class="kol-tafel"></div>{% endif %}
-        <span class="kol-telefoon">{% if r.telefoon %}<a class="tel" href="tel:{{ r.telefoon }}">{{ r.telefoon }}</a>{% endif %}</span>
+        <span class="kol-telefoon">{% if r.telefoon %}<a class="tel" href="tel:{{ r.telefoon }}">{{ r.telefoon | telefoon_groepjes }}</a>{% endif %}</span>
         <div class="acties">
             {% if dag <= vandaag %}
             <form class="status" action="/aankomst" method="POST">
