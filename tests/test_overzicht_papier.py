@@ -81,7 +81,7 @@ class OverzichtPapierTests(unittest.TestCase):
         self.reservering(telefoon="0612345678")
         rij = self.eerste_rij(self.pagina())
         telefoonkolom = rij.split('<span class="kol-telefoon">', 1)[1].split("</span>", 1)[0]
-        self.assertEqual(telefoonkolom, '<a class="tel" href="tel:0612345678">0612345678</a>')
+        self.assertEqual(telefoonkolom, '<a class="tel" href="tel:0612345678">06 12 34 56 78</a>')
 
     def test_5_de_css_verbergt_de_koprij_op_een_telefoon(self):
         css = CSS.read_text(encoding="utf-8")
