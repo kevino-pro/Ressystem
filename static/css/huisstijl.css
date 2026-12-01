@@ -516,6 +516,34 @@ fieldset.stap { min-width: 0; position: relative; }  /* min-width: anders rekt d
     .res:not(.zoek) > .acties { grid-column: 3 / -1; grid-row: 2 / span 2; align-self: start; }
 }
 
+/* Licht scherm voor het personeel (knop in het menu, per apparaat): donkere letters op licht papier. Helpt bij een
+   glimmend scherm met veel spiegeling, zoals de kassa. De accentkleur is hier een vaste donkere goudkleur, zodat
+   tekst in die kleur ook op wit goed leesbaar is. body.licht staat ervoor, zodat deze regels winnen van de vaste
+   kleuren verderop. De plattegrond houdt zijn donkere vloer. */
+body.personeel.licht { --kaart: #ffffff; --lijn: rgba(40, 28, 16, .24); --tekst: #1d1712; --zacht: #54483c; --veld: #f4efe7;
+                       --accent: #8a5a0b; --accent-tekst: #ffffff; --rood: #b3261e; --groen: #1f7a35; background: #ebe5db; }
+body.licht input, body.licht select, body.licht textarea { color-scheme: light; }
+body.licht select option { background: #ffffff; color: var(--tekst); }
+body.licht input::placeholder { color: #7a6e60; }
+body.licht .kaart, body.licht .teller, body.licht .lijst, body.licht .paneel { box-shadow: 0 1px 3px rgba(40, 28, 16, .12); backdrop-filter: none; }
+body.licht .res, body.licht .res:not(.zoek) { border-bottom-color: rgba(40, 28, 16, .16); }
+body.licht .menu { background: #ffffff; box-shadow: 0 8px 24px rgba(40, 28, 16, .2); }
+body.licht .menu button { color: var(--rood); }
+body.licht .melding.fout { color: #8c1d18; }
+body.licht .melding.ok { color: #1d5e2b; }
+body.licht .notitie { background: rgba(217, 164, 65, .18); border-color: rgba(138, 90, 11, .45); }
+body.licht .notitie.allergie { background: rgba(179, 38, 30, .1); border-color: rgba(179, 38, 30, .55); color: #8c1d18; }
+body.licht .notitie.gewijzigd { background: rgba(30, 90, 170, .1); border-color: rgba(30, 90, 170, .45); }
+body.licht .notitie.bron { background: none; border: 0; }
+body.licht .tafel.voorstel, body.licht .tafel.leeg { border-color: rgba(138, 90, 11, .7); }
+body.licht form.accepteren button { background: var(--groen); border-color: var(--groen); color: #ffffff; }
+body.licht form.accepteren button:hover { background: #26903f; }
+body.licht .acties .status button[value="gearriveerd"] { background: rgba(31, 122, 53, .1); }
+body.licht .tellers.strook { background: #ebe5db; }
+body.licht .lijst .tijdkop:not(.datumkop) { background: #ffffff; }
+body.licht .vloer { background: #16110d; border-radius: 12px; padding: 8px; }
+body.licht .legenda i { border-color: rgba(40, 28, 16, .4); }
+
 /* Personeel op een telefoon, tijdens de service: minder kop en meer rijen in beeld, de tellers als strook die
    blijft staan, en "Is er" groot en rechts (onder de duim). Mailen kan op de tablet of de pc. */
 @media (max-width: 700px) {
