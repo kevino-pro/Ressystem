@@ -1,6 +1,7 @@
 {% extends "basis.html" %}
 {# Layout voor de personeelspagina's: rustige effen achtergrond, menu bovenaan, geen gastenvoet. #}
-{% block body_klasse %}personeel{% endblock %}
+{# Licht scherm: per apparaat gekozen met de knop in het menu (cookie "weergave"), tegen spiegeling bij de kassa. #}
+{% block body_klasse %}personeel{% if request.cookies.get('weergave') == 'licht' %} licht{% endif %}{% endblock %}
 {% block pagina %}
 <div class="wrap breed">
     <nav class="staf">
@@ -25,6 +26,9 @@
             {% if gebruiker %}
             <a class="pil {{ 'aan' if actief == 'account' }}" href="/account">{{ gebruiker.gebruikersnaam }}</a>
             {% endif %}
+            {% set licht = request.cookies.get('weergave') == 'licht' %}
+            <button type="button" class="pil" id="weergaveknop" aria-pressed="{{ 'true' if licht else 'false' }}"
+                    data-licht="{{ t('Licht scherm') }}" data-donker="{{ t('Donker scherm') }}">{{ t("Donker scherm") if licht else t("Licht scherm") }}</button>
             <form action="/logout" method="POST">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <button type="submit" class="pil">{{ t("Uitloggen") }}</button>
@@ -46,6 +50,16 @@
         const menu = document.getElementById('menu');
         function zet(open) { menu.classList.toggle('open', open); knop.setAttribute('aria-expanded', open ? 'true' : 'false'); }
         knop.addEventListener('click', function () { zet(!menu.classList.contains('open')); });
+        // Licht of donker scherm: alleen voor dit apparaat, een jaar lang onthouden in een cookie.
+        const weergave = document.getElementById('weergaveknop');
+        weergave.addEventListener('click', function () {
+            const licht = !document.body.classList.contains('licht');
+            document.body.classList.toggle('licht', licht);
+            weergave.setAttribute('aria-pressed', licht ? 'true' : 'false');
+            weergave.textContent = licht ? weergave.dataset.donker : weergave.dataset.licht;
+            document.cookie = 'weergave=' + (licht ? 'licht' : 'donker') + '; path=/; max-age=31536000; SameSite=Lax' +
+                (location.protocol === 'https:' ? '; Secure' : '');
+        });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { zet(false); } });
         // Geen onchange= of onsubmit= in de HTML: zo kan een Content-Security-Policy inline handlers verbieden.
         // Een datumveld met data-verstuur-bij-keuze verstuurt zijn formulier; een formulier met data-bericht vraagt eerst om bevestiging.
