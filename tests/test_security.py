@@ -12,6 +12,7 @@ class TestConfig(Config):
     SECRET_KEY = "test-secret"
     WEBHOOK_API_KEY = "test-key"
     API_KEY = "test-key"
+    AI_RESERVERING_AAN = True  # deze tests gebruiken de AI-route; standaard staat hij dicht
     DATABASE_URL = "sqlite:///:memory:"
     ADMIN_INITIAL_PASSWORD = "test-admin-pw"
     SESSION_COOKIE_SECURE = False

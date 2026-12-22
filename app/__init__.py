@@ -34,8 +34,9 @@ def create_app(config_class=Config):
     app.config.from_object(config_class)
     if not app.config.get('SECRET_KEY'):
         raise RuntimeError("Configureer SECRET_KEY via de omgeving voordat de app start.")
-    if not any(str(app.config.get(k) or '').strip() for k in ('API_KEY', 'WEBHOOK_API_KEY')):
-        raise RuntimeError("Configureer API_KEY of WEBHOOK_API_KEY via de omgeving voordat de app start.")
+    if app.config.get('AI_RESERVERING_AAN') and not any(
+            str(app.config.get(k) or '').strip() for k in ('API_KEY', 'WEBHOOK_API_KEY')):
+        raise RuntimeError("AI_RESERVERING=aan maar API_KEY ontbreekt; zet API_KEY of WEBHOOK_API_KEY in de omgeving.")
     if app.config.get('APP_ENV') == 'production' and app.config.get('DATABASE_URL_IS_DEFAULT'):
         raise RuntimeError("APP_ENV=production maar DATABASE_URL ontbreekt; de app valt niet terug op SQLite.")
     if app.config.get('APP_ENV') == 'production' and app.config.get('RESTAURANT_CONFIG_IS_DEFAULT'):
