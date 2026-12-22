@@ -445,8 +445,6 @@
 "Vragen? Bel" = "Ada pertanyaan? Telepon"
 
 # wpl.toml
-"doorsturen van reserveringen die als bericht binnenkomen" = "meneruskan reservasi yang masuk sebagai pesan"
-"omzetten van een bericht naar een reservering (alleen bij reserveren via een bericht)" = "mengubah pesan menjadi reservasi (hanya untuk reservasi lewat pesan)"
 
 # zoeken.html
 "Zoekt in de reserveringen van vandaag en later." = "Mencari di reservasi hari ini dan seterusnya."

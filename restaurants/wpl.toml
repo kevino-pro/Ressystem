@@ -102,17 +102,17 @@ elementen = [
 14 = [["2", "3a", "3b"], ["1a", "1b", "1c", "1d"]]
 15 = [["1a", "1b", "1c", "1d"], ["1c", "1d", "1e", "2"]]
 # Gegevens voor de privacyverklaring (/privacy). Controleer de locaties in de dashboards van
-# Render, Neon en n8n voordat je dit merget; de verklaring is een belofte aan je gasten.
+# Render en Neon voordat je dit merget; de verklaring is een belofte aan je gasten.
+# Reserveren via een bericht (n8n, Anthropic) staat uit, dus die partijen staan er niet meer in.
 [privacy]
 verantwoordelijke = "Waroeng Padang Lapek"
 adres = "Schoolstraat 35, 2511 AW Den Haag"
-bijgewerkt = 2026-11-10
+# kvk = "<8 cijfers>"  # optioneel; weggelaten = geen KvK-regel op /privacy (Den Haag voorlopig zonder)
+bijgewerkt = 2026-12-22
 verwerkers = [
     { naam = "Render", doel = "hosting van de reserveringswebsite", locatie = "Europese Unie" },
     { naam = "Neon", doel = "opslag van de reserveringen (database)", locatie = "Europese Unie" },
     { naam = "Resend", doel = "versturen van de bevestigingsmail", locatie = "Verenigde Staten" },
-    { naam = "n8n", doel = "doorsturen van reserveringen die als bericht binnenkomen", locatie = "Europese Unie" },
-    { naam = "Anthropic", doel = "omzetten van een bericht naar een reservering (alleen bij reserveren via een bericht)", locatie = "Verenigde Staten" },
 ]
 
 # Huisstijl van de website. De achtergrondfoto zet je in static/restaurants/wpl/ en noem je hier,
