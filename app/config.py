@@ -40,6 +40,9 @@ class Config:
     # 2b. AI
     # ==========================================
     ANTHROPIC_MODEL = os.getenv('ANTHROPIC_MODEL', 'claude-haiku-4-5-20251001')
+    # Reserveren via een bericht (n8n -> /api/v1/ai-reservering). Standaard dicht: de route geeft 404
+    # en API_KEY is dan niet nodig. Alleen AI_RESERVERING=aan zet hem open.
+    AI_RESERVERING_AAN = os.getenv('AI_RESERVERING', 'uit').strip().lower() == 'aan'
 
     # ==========================================
     # 3. BEVEILIGING & DATABASE

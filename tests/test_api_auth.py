@@ -11,6 +11,7 @@ class _TestConfig(Config):
     TESTING = True
     SECRET_KEY = "dummy-secret"
     API_KEY = DUMMY_KEY
+    AI_RESERVERING_AAN = True  # deze tests gebruiken de AI-route; standaard staat hij dicht
     WEBHOOK_API_KEY = DUMMY_KEY
     DATABASE_URL = "sqlite:///:memory:"
     SESSION_COOKIE_SECURE = False

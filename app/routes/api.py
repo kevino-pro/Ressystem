@@ -35,6 +35,9 @@ def _missing_reservation_fields(reservation: AIReserveringExtractieSchema) -> li
 @api_bp.before_request
 def valideer_api_key():
     """Beveiligings-guard voor alle API-routes."""
+    if not current_app.config.get('AI_RESERVERING_AAN'):
+        # Route staat dicht (standaard): doe alsof hij niet bestaat, zonder sleutel of AI aan te raken.
+        return jsonify({"status": "fout", "bericht": "Niet gevonden"}), 404
     api_key = request.headers.get("X-API-Key")
     if not rate_limit_check('api', 120, 60):
         return jsonify({"status": "fout", "bericht": "Te veel verzoeken."}), 429

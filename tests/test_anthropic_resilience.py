@@ -65,7 +65,7 @@ class AnthropicRouteErrorTests(unittest.TestCase):
     def setUp(self):
         self.request = httpx2.Request("POST", "https://api.anthropic.com/v1/messages")
         self.app = Flask(__name__)
-        self.app.config.update(TESTING=True, WEBHOOK_API_KEY="test-key")
+        self.app.config.update(TESTING=True, WEBHOOK_API_KEY="test-key", AI_RESERVERING_AAN=True)
         self.app.register_blueprint(api_module.api_bp)
         self.client = self.app.test_client()
 

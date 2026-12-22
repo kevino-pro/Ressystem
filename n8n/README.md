@@ -2,6 +2,7 @@
 
 Hier staat de export van de n8n-workflow die berichten omzet naar een reservering via
 `POST /api/v1/ai-reservering` (header `X-API-Key`). Een nieuwe vestiging importeert dit bestand in n8n.
+De route staat standaard dicht (404); zet `AI_RESERVERING=aan` in Render om hem te gebruiken.
 
 ## Exporteren (alleen jij, niet Cline)
 

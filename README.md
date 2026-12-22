@@ -17,8 +17,9 @@ Stel deze Render Environment Variables in:
 - `MIGRATION_DATABASE_URL`: Neon direct connection string; de host bevat geen `-pooler`. Alembic gebruikt deze tijdens de build.
 - `APP_ENV`: `production`. De app weigert dan te starten als `DATABASE_URL` ontbreekt.
 - `RESTAURANT_CONFIG`: pad naar het restaurantbestand, bijvoorbeeld `restaurants/wpl.toml`. Verplicht als `APP_ENV=production`.
-- `API_KEY`: geheim voor de webhook-header `X-API-Key`; stel dezelfde waarde in n8n in. `WEBHOOK_API_KEY` blijft tijdelijk ondersteund als legacy alias.
-- `ANTHROPIC_API_KEY`: Anthropic API key.
+- `AI_RESERVERING`: zet op `aan` om reserveren via een bericht (n8n, `/api/v1/ai-reservering`) open te zetten. Standaard dicht; de route geeft dan 404.
+- `API_KEY`: alleen nodig als `AI_RESERVERING=aan`. Geheim voor de webhook-header `X-API-Key`; stel dezelfde waarde in n8n in. `WEBHOOK_API_KEY` blijft tijdelijk ondersteund als legacy alias.
+- `ANTHROPIC_API_KEY`: Anthropic API key, alleen nodig als `AI_RESERVERING=aan`.
 - `SECRET_KEY`: willekeurige, sterke Flask secret.
 - `ADMIN_INITIAL_PASSWORD`: initieel adminwachtwoord.
 - `FLASK_DEBUG`: `False`.
