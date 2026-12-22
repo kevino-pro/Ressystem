@@ -56,7 +56,7 @@
         <li>{{ t("De datum, het tijdstip en het aantal personen van je reservering.") }}</li>
         <li>{% if regels.kinderstoelen %}{{ t("Als je die invult: een opmerking en het aantal kinderstoelen.") }}{% else %}{{ t("Als je die invult: een opmerking.") }}{% endif %}</li>
         {% if regels.vraag_allergieen %}<li>{{ t("Als je die invult en er toestemming voor geeft: je allergieën.") }}</li>{% endif %}
-        <li>{{ t("Reserveer je via een bericht, dan ook de tekst van dat bericht.") }}</li>
+        {% if config.AI_RESERVERING_AAN %}<li>{{ t("Reserveer je via een bericht, dan ook de tekst van dat bericht.") }}</li>{% endif %}
         <li>{{ t("Je IP-adres, kort en alleen in het geheugen van de server, om misbruik van het formulier tegen te gaan. Het wordt niet opgeslagen.") }}</li>
         {% if talen | length > 1 %}<li>{{ t("De taal die je kiest, en in welke taal we je mailen.") }}</li>{% endif %}
     </ul>
