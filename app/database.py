@@ -143,7 +143,9 @@ def init_db_pool(app):
     global _engine
     if _engine is not None:
         return
-    _engine = create_engine(app.config['DATABASE_URL'])
+    # hide_parameters: een databasefout in de logs toont de SQL zonder de ingevulde waarden
+    # (naam, e-mail, telefoon, allergieën), zodat er geen gastgegevens in tracebacks belanden.
+    _engine = create_engine(app.config['DATABASE_URL'], hide_parameters=True)
 
     @event.listens_for(_engine, "connect")
     def _sqlite_dbapi_autocommit(dbapi_connection, connection_record):
