@@ -544,6 +544,48 @@ body.licht .lijst .tijdkop:not(.datumkop) { background: #ffffff; }
 body.licht .vloer { background: #16110d; border-radius: 12px; padding: 8px; }
 body.licht .legenda i { border-color: rgba(40, 28, 16, .4); }
 
+/* Afdrukken: de lijst van een dag als noodlijst op papier (Ctrl+P, of Printen in het browsermenu). Zwart op wit, met
+   alleen tijd, naam, personen, tafel, telefoon en de labels; menu, knoppen, zoeken, tellers en e-mailadressen vallen
+   weg. !important wint van de schermregels (ook licht scherm en telefoon), want de afdrukbreedte bepaalt welke
+   schermregels ook meedoen. Dit blok staat vóór het telefoonblok: dat moet het laatste in dit bestand blijven. */
+@media print {
+    @page { size: A4 portrait; margin: 12mm; }
+    * { box-shadow: none !important; text-shadow: none !important; backdrop-filter: none !important; }
+    body, body.personeel, body.personeel.licht { background: #fff !important; color: #000 !important; font-size: 11pt;
+                                                 min-height: 0 !important; display: block !important; }
+    a { color: #000 !important; text-decoration: none !important; }
+    .foto, nav.staf, .voet, .dagnav > :not(h2), .tellers, .melding, .acties, form.accepteren, details.wijzigen,
+    .res:not(.zoek) > .kol-naam > small { display: none !important; }
+    .wrap, .wrap.breed { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+    .dagnav { display: block !important; margin: 0 0 6pt !important; }
+    .dagnav h2 { font-size: 16pt !important; color: #000 !important; }
+
+    /* Vijf vaste kolommen: tijd, naam, personen, tafel, telefoon. De labels staan onder de naam. */
+    .lijst { --kolommen: 3.2rem minmax(0, 1fr) 4.8rem 7.5rem 8.5rem; background: none !important; border: 0 !important;
+             border-radius: 0 !important; padding: 0 !important; }
+    .kolomkoppen, .res:not(.zoek) { display: grid !important; grid-template-columns: var(--kolommen) !important;
+                                    column-gap: 8pt !important; }
+    .kolomkoppen { color: #000 !important; font-size: 9pt !important; padding: 0 0 3pt !important; border-bottom: 1.5pt solid #000 !important; }
+    .tijdkop { position: static !important; background: none !important; padding: 8pt 0 2pt !important;
+               border-bottom: 1pt solid #000 !important; break-after: avoid; }
+    .tijdkop b, .tijdkop span { color: #000 !important; font-size: 11pt !important; }
+    .res:not(.zoek) { align-items: start !important; row-gap: 2pt !important; padding: 4pt 0 !important; opacity: 1 !important;
+                      border-bottom: .5pt solid #999 !important; break-inside: avoid; }
+    .res:not(.zoek) > .kol-tijd, .res:not(.zoek) > .kol-naam > .rijtijd { display: block !important; grid-column: 1 !important; grid-row: 1 !important; }
+    .res:not(.zoek) > .kol-naam { display: contents !important; }
+    .res:not(.zoek) > .kol-naam > b { grid-column: 2 !important; grid-row: 1 !important; }
+    .res:not(.zoek) > .kol-naam > .notities { display: flex !important; grid-column: 2 / -1 !important; grid-row: 2 !important; margin: 0 !important; gap: 3pt !important; }
+    .res:not(.zoek) > .kol-personen { grid-column: 3 !important; grid-row: 1 !important; }
+    .res:not(.zoek) > .kol-tafel { display: block !important; grid-column: 4 !important; grid-row: 1 !important; }
+    .res:not(.zoek) > .kol-telefoon { display: block !important; grid-column: 5 !important; grid-row: 1 !important; }
+    .lijst .rijtijd, .lijst .kol-tijd, .res:not(.zoek) > .kol-naam > b, .res:not(.zoek) > .kol-personen,
+    .res:not(.zoek) .tel, .tafel, .tafel.voorstel, .tafel.leeg { font-size: 11pt !important; color: #000 !important; }
+    .tafel, .tafel.voorstel, .tafel.leeg { border: 0 !important; padding: 0 !important; background: none !important; }
+    .notitie, .notitie.bron { font-size: 9pt !important; color: #000 !important; background: none !important;
+                              border: .5pt solid #000 !important; border-radius: 3pt !important; padding: 0 4pt !important; }
+    .notitie.allergie { font-weight: 700 !important; border-width: 1.5pt !important; }
+}
+
 /* Personeel op een telefoon, tijdens de service: minder kop en meer rijen in beeld, de tellers als strook die
    blijft staan, en "Is er" groot en rechts (onder de duim). Mailen kan op de tablet of de pc. */
 @media (max-width: 700px) {
