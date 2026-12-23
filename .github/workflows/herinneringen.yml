@@ -2,9 +2,12 @@ name: Herinneringsmails (dag voor het bezoek)
 
 on:
   schedule:
-    # 08:00 en 09:00 UTC: een van de twee is altijd 10:00 in Nederland (winter- en zomertijd).
-    # De app verstuurt pas vanaf het uur in [herinnering] en elke herinnering maar een keer.
-    - cron: '0 8,9 * * *'
+    # Elk uur van 08:00 tot en met 18:00 UTC (09:00 tot 20:00 in Nederland, winter- en zomertijd).
+    # GitHub stelt geplande runs vaak uren uit of slaat ze over (december 2026: een run per dag, tussen
+    # 15:00 en 20:00 of zelfs na middernacht). Met elk uur een kans komt er vrijwel altijd een run na
+    # 10:00. De app verstuurt pas vanaf het uur in [herinnering] (anders status te_vroeg) en elke
+    # herinnering maar een keer, dus extra runs kunnen geen kwaad.
+    - cron: '0 8,9,10,11,12,13,14,15,16,17,18 * * *'
   workflow_dispatch: {}  # handmatig starten om te testen
 
 permissions:

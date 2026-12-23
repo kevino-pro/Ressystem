@@ -38,6 +38,11 @@ class WorkflowTests(unittest.TestCase):
                 self.assertIn(10, lokaal)
                 self.assertTrue(all(uur >= 9 for uur in lokaal))  # nooit uren te vroeg
 
+    def test_elk_uur_tot_in_de_avond(self):
+        """GitHub stelt geplande runs uren uit of slaat ze over: elk uur een kans, tot 18:00 UTC."""
+        uren = self.uren()
+        self.assertEqual(uren, list(range(8, 19)))
+
     def test_herhaalt_beperkt_en_faalt_bij_mislukte_mail(self):
         self.assertIn("for poging in 1 2 3 4 5", self.tekst)
         self.assertIn(".resterend", self.tekst)
