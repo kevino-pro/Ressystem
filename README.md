@@ -165,9 +165,15 @@ Configureer in GitHub repository settings:
 - Repository **Secrets**: `RENDER_API_KEY` (Render API key met alleen de benodigde service-read toegang).
 - Ga naar **Settings > Rules > Rulesets** en maak een actieve branch ruleset die alleen op `main` target. Vereis een pull request om te mergen, voeg `CI / unit-tests` toe als required status check, blokkeer force pushes en laat de bypass-lijst leeg. Dit is de server-side instelling die directe pushes blokkeert; een workflow alleen kan dat niet afdwingen.
 
-De keep-alive workflow gebruikt dezelfde `RENDER_HEALTH_URL` repository variable. De deploy-check vereist de Render API key en service ID; zonder die configuratie faalt hij expliciet in plaats van een deployment stilzwijgend over te slaan. De deploy-check toont bij een afwijkende Render-API-respons de HTTP-status en de respons zelf: `401`/`403` betekent een ongeldige `RENDER_API_KEY`, `404` een ongeldige `RENDER_SERVICE_ID`.
+De deploy-check vereist de Render API key en service ID; zonder die configuratie faalt hij expliciet in plaats van een deployment stilzwijgend over te slaan. De deploy-check toont bij een afwijkende Render-API-respons de HTTP-status en de respons zelf: `401`/`403` betekent een ongeldige `RENDER_API_KEY`, `404` een ongeldige `RENDER_SERVICE_ID`.
 
-Let op: GitHub voert `schedule`-crons best-effort uit en kan runs uren uitstellen. Reken er dus niet op dat de keep-alive workflow Neon permanent wakker houdt; Neon suspendt al na circa vijf minuten inactiviteit, dus een interval van tien minuten kan dat per definitie niet verhullen.
+Let op: GitHub voert `schedule`-crons best-effort uit en kan runs uren uitstellen of overslaan. Daarom draait `herinneringen.yml` elk uur van 08:00 tot en met 18:00 UTC (de app verstuurt elke herinnering maar één keer), en is er geen keep-alive workflow meer.
+
+## Health check en uptime-monitor
+
+- **Render Health Check Path: `/`**, niet `/health`. Render vraagt dat pad elke 5 seconden op (niet instelbaar). `/health` doet een `SELECT 1`, waardoor Neon dan nooit in slaap valt: op het gratis plan is het compute-tegoed daardoor halverwege de maand op. `/` gebruikt de database niet.
+- **Externe uptime-monitor** (bijvoorbeeld UptimeRobot, gratis): `/` elke 5 minuten (houdt een gratis Render-service wakker; die slaapt na 15 minuten zonder verkeer) en `/health` elke 30 minuten (controleert de database). Meldingen per mail en app.
+- `RENDER_HEALTH_URL` blijft nodig voor de deploy-check hierboven.
 
 ## Diagnose bij een storing
 

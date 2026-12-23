@@ -76,11 +76,9 @@ class WorkflowTests(unittest.TestCase):
                 self.assertIn("${{ secrets[matrix.installatie.beheer_sleutel] }}", self.tekst(naam))
                 self.assertNotIn("secrets.BEHEER_API_KEY", self.tekst(naam))
 
-    def test_keep_alive_een_job_en_geen_secrets(self):
-        tekst = self.tekst("keep-alive.yml")
-        self.assertIn("jq -r '.[].health_url' installaties.json", tekst)
-        self.assertNotIn("strategy:", tekst)
-        self.assertNotIn("${{ secrets", tekst)
+    def test_geen_keep_alive_meer(self):
+        """Wakker houden doet een externe uptime-monitor; GitHub sloeg de meeste runs over (dec 2026)."""
+        self.assertFalse((WORKFLOWS / "keep-alive.yml").exists())
 
     def test_nergens_alle_secrets_tegelijk(self):
         for pad in sorted(WORKFLOWS.glob("*.yml")):

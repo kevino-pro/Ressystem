@@ -47,7 +47,7 @@ Voorbeeld hieronder: de vestiging Amsterdam met het korte achtervoegsel `AMSTERD
 ## 4. Render (website)
 
 - [ ] Nieuwe Web Service uit dezelfde GitHub-repo, branch `main`, regio in de Europese Unie.
-- [ ] Build Command en Start Command precies zoals in de README onder "Render deployment"; Health Check Path `/health`.
+- [ ] Build Command en Start Command precies zoals in de README onder "Render deployment"; Health Check Path `/` (niet `/health`: zie de README onder "Health check en uptime-monitor").
 - [ ] Environment, alleen namen (de waarden zet je zelf):
   - `APP_ENV` = `production`, `RESTAURANT_CONFIG` = `restaurants/<naam>.toml`, `APP_BASE_URL` (https-adres van deze service)
   - `DATABASE_URL` (pooled), `MIGRATION_DATABASE_URL` (direct, zonder `-pooler`)
@@ -84,6 +84,8 @@ Settings → Secrets and variables → Actions, op het tabblad **Variables** en 
 - [ ] Open de site op je telefoon: naam, adres, openingstijden, taalkiezer en privacyverklaring kloppen.
 - [ ] Maak een testreservering met je eigen e-mailadres: de mail komt aan met de naam van het restaurant als afzender.
       Verwijder de testreservering daarna als beheerder.
-- [ ] Start in GitHub Actions met de hand "Dagelijks opschonen (AVG)", "Herinneringsmails" en "Keep Neon Alive"
+- [ ] Start in GitHub Actions met de hand "Dagelijks opschonen (AVG)" en "Herinneringsmails"
       (Run workflow). Elke taak heeft nu een regel voor elke installatie, en ze zijn allemaal groen.
+- [ ] Zet in de uptime-monitor twee monitors voor deze vestiging: `<adres>/` elke 5 minuten en `<adres>/health` elke 30 minuten,
+      met meldingen naar mail en app (zie de README onder "Health check en uptime-monitor").
 - [ ] Werk OVERDRACHT.md bij: vestiging, restaurantbestand, de namen in GitHub en de datum van livegang.
